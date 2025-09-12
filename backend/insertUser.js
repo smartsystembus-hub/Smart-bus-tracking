@@ -10,11 +10,11 @@ const insertUser = async () => {
     await mongoose.connect(process.env.MONGO_URI);
     console.log('Connected to MongoDB ✅');
 
-    const rollNumber = '2023PECIT483';
-    const plainPassword = '23-06-2006';
-    const dob = '23-06-2006';
-    const email = 'adikesavan873@gmail.com';
-    const name = 'Adhi Kesavan'; // ✅ Added name field
+    const rollNumber = '2023PECIT532';
+    const plainPassword = '123456';
+    const dob = '27-10-2005';
+    const email = 'iamdinesg027@gmail.com';
+    const name = 'Loosu'; 
 
     // Hash password
     const salt = await bcrypt.genSalt(10);
