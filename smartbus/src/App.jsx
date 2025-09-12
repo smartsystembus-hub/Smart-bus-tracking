@@ -12,6 +12,7 @@ import BusSearch from './pages/BusSearch';
 import BusSeatBook from './pages/BusSeatBook';
 import BusTrack from './pages/BusTrack';
 import MyBookedSeats from './pages/MyBookedSeats';
+import ResetPassword from './pages/ResetPassword.jsx';
 
 // PrivateRoute component to protect routes
 const PrivateRoute = ({ children }) => {
@@ -52,6 +53,8 @@ const AppContent = () => {
 
         {/* Default path redirects to the dashboard for authenticated users */}
         <Route path="/" element={user ? <Navigate to="/search" /> : <Navigate to="/login" />} />
+        <Route path="/reset-password/:token" element={<ResetPassword />} />
+
       </Routes>
     </BrowserRouter>
   );
