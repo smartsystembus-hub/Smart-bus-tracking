@@ -1,40 +1,40 @@
 import mongoose from 'mongoose';
+import bcrypt from 'bcryptjs';
 import dotenv from 'dotenv';
-import User from './models/User.js';
+import User from './models/User.js'; // adjust path if needed
 
 dotenv.config();
 
-const mongoUri = process.env.MONGO_URI;
-
 const insertUser = async () => {
   try {
-    await mongoose.connect(mongoUri);
-    console.log('MongoDB connected for data insertion.');
+    await mongoose.connect(process.env.MONGO_URI);
+    console.log('Connected to MongoDB ✅');
 
-    // Your user object
-    const userData = {
-      name: "Adikesavan J",
-      rollNumber: "2023PECIT483",
-      password: "23-06-2006", // plaintext for now
-      dob: "23-06-2006",
-      email: "adikesavan873@gmail.com"
-    };
+    const rollNumber = '2023PECIT483';
+    const plainPassword = '23-06-2006';
+    const dob = '23-06-2006';
+    const email = 'adikesavan873@gmail.com';
+    const name = 'Adhi Kesavan'; // ✅ Added name field
 
-    const existingUser = await User.findOne({ rollNumber: userData.rollNumber });
+    // Hash password
+    const salt = await bcrypt.genSalt(10);
+    const hashedPassword = await bcrypt.hash(plainPassword, salt);
 
-    if (existingUser) {
-      console.log('User already exists.');
-    } else {
-      const newUser = new User(userData);
-      await newUser.save();
-      console.log('User inserted successfully.');
-    }
+    // Create user
+    const newUser = new User({
+      rollNumber,
+      name,       // ✅ required field
+      password: hashedPassword,
+      dob,
+      email,
+    });
 
+    await newUser.save();
+    console.log('User inserted successfully 🎉');
+    process.exit();
   } catch (err) {
-    console.error('Error:', err);
-  } finally {
-    await mongoose.disconnect();
-    console.log('Disconnected from MongoDB.');
+    console.error('Error inserting user:', err);
+    process.exit(1);
   }
 };
 

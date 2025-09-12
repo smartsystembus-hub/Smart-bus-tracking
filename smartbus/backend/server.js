@@ -12,18 +12,19 @@ app.use(express.json());
 
 // Allowed frontend origins for CORS
 const allowedOrigins = [
-  'http://127.0.0.1:5173', // Local development frontend
-  'https://fuzzy-adventure-5gpjpp65gr97fv5v6-5173.app.github.dev' // GitHub Codespaces frontend
+  'http://localhost:5173',
+  'http://127.0.0.1:5173',
+  'https://fuzzy-adventure-5gpjpp65gr97fv5v6-5173.app.github.dev'
 ];
 
 // CORS setup
 app.use(cors({
-  origin: function(origin, callback) {
-    if (!origin) return callback(null, true); // allow non-browser requests (Postman, curl)
-    if (allowedOrigins.indexOf(origin) === -1) {
-      return callback(new Error(`CORS policy: Origin ${origin} not allowed`), false);
+  origin: function (origin, callback) {
+    if (!origin) return callback(null, true); // allow Postman, curl, etc.
+    if (allowedOrigins.includes(origin)) {
+      return callback(null, true);
     }
-    return callback(null, true);
+    return callback(new Error(`CORS policy: Origin ${origin} not allowed`), false);
   },
   credentials: true,
 }));
